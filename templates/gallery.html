@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fce4ec;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      color: #ad1457;
+      margin-top: 30px;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+    .item {
+      border: 2px solid #f48fb1;
+      border-radius: 12px;
+      padding: 15px;
+      background-color: #fff;
+      width: 300px;
+      box-sizing: border-box;
+      box-shadow: 0 4px 8px rgba(244, 143, 177, 0.3);
+    }
+    .item img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .caption {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #880e4f;
+    }
+    p {
+      margin: 5px 0;
+      color: #6a1b9a;
+    }
+    .back {
+      margin: 30px auto 40px;
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #c2185b;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .back:hover {
+      background-color: #880e4f;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gallery of Generated Images</h1>
+
+  {% if images %}
+    <div class="gallery">
+      {% for img in images %}
+        <div class="item">
+          <div class="caption">Prompt: {{ img.prompt }}</div>
+          <p>Category: {{ img.category }} | Theme: {{ img.theme }}</p>
+          <p><strong>Color:</strong></p>
+          <img src="{{ url_for('static', filename='generated_images/' + img.color_filename) }}" alt="Color Image" />
+          <p><strong>Sketch:</strong></p>
+          <img src="{{ url_for('static', filename='generated_images/' + img.sketch_filename) }}" alt="Sketch Image" />
+          {% if img.imagen_filename %}
+            <p><strong>Vertex AI Image:</strong></p>
+            <img src="{{ url_for('static', filename='generated_images/' + img.imagen_filename) }}" alt="Vertex AI Image" />
+          {% endif %}
+          {% if img.user_colored_filename %}
+            <p><strong>User Colored:</strong></p>
+            <img src="{{ url_for('static', filename='user_colored/' + img.user_colored_filename) }}" alt="User Colored" />
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No images found in the gallery.</p>
+  {% endif %}
+
+  <a class="back" href="{{ url_for('index') }}">Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Text to Drawing Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e3f2fd;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      margin-top: 80px;
+    }
+    input, select, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 280px;
+      max-width: 90%;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #42a5f5;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #1e88e5;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+    .link {
+      margin-top: 20px;
+      display: block;
+      font-weight: bold;
+      text-decoration: none;
+      color: #1565c0;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Text to Drawing Generator</h1>
+    <form method="POST">
+      <input type="text" name="prompt" placeholder="Enter your image description" required /><br />
+      <select name="category" required>
+        <option value="" disabled selected>Select Age Group</option>
+        <option value="kids">Kids</option>
+        <option value="teenagers">Teenagers</option>
+        <option value="adults">Adults</option>
+      </select><br />
+      <select name="theme" required>
+        <option value="" disabled selected>Select Artistic Theme</option>
+        <option value="cartoon">Cartoon</option>
+        <option value="sketch">Sketch</option>
+        <option value="realistic">Realistic</option>
+        <option value="fantasy">Fantasy</option>
+      </select><br />
+      <button type="submit">Generate Image</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <a class="link" href="{{ url_for('gallery') }}">View Gallery</a>
+  </div>
+</body>
+</html>

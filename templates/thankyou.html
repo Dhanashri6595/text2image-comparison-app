@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Thank You!</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8f5e9;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      color: #2e7d32;
+    }
+    .container {
+      margin-top: 120px;
+    }
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 20px;
+      margin-bottom: 40px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #388e3c;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    a:hover {
+      background-color: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Thank You!</h1>
+    <p>Your colored sketch has been saved successfully.</p>
+    <a href="{{ url_for('gallery') }}">Go to Gallery</a>
+    <br><br>
+    <a href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+</body>
+</html>

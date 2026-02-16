@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Color the Sketch</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff3e0;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      color: #ef6c00;
+      margin-top: 30px;
+    }
+    p {
+      margin-top: 5px;
+      font-size: 18px;
+      color: #bf360c;
+    }
+    canvas {
+      border: 2px solid #ef6c00;
+      border-radius: 8px;
+      margin-top: 20px;
+      touch-action: none; /* better touch on mobile */
+    }
+    .controls {
+      margin-top: 20px;
+    }
+    .controls input[type="color"],
+    .controls input[type="range"],
+    .controls button {
+      margin: 0 10px;
+      padding: 10px 15px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ef6c00;
+    }
+    .controls button {
+      background-color: #ef6c00;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .controls button:hover {
+      background-color: #e65100;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #ef6c00;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+    .back:hover {
+      background-color: #e65100;
+    }
+  </style>
+</head>
+<body>
+  <h1>Color the Sketch</h1>
+  <p>Use the brush tool to color your sketch.</p>
+
+  <canvas id="canvas" width="512" height="512"></canvas>
+
+  <div class="controls">
+    <input type="color" id="colorPicker" value="#000000" title="Select Brush Color">
+    <input type="range" id="brushSize" min="1" max="50" value="5" title="Brush Size">
+    <button onclick="clearCanvas()">Clear</button>
+    <button onclick="submitCanvas()">Submit</button>
+  </div>
+
+  <form id="submitForm" method="POST" style="display:none;">
+    <input type="hidden" name="imageData" id="imageData">
+  </form>
+
+  <a class="back" href="{{ url_for('index') }}">Back to Home</a>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const colorPicker = document.getElementById('colorPicker');
+    const brushSize = document.getElementById('brushSize');
+
+    let painting = false;
+    let sketchImage = new Image();
+
+    // Load the sketch image from static folder
+    sketchImage.onload = () => {
+      ctx.drawImage(sketchImage, 0, 0, canvas.width, canvas.height);
+    };
+    sketchImage.src = "{{ url_for('static', filename='generated_images/' + sketch_filename) }}";
+
+    function startPosition(e) {
+      painting = true;
+      draw(e);
+    }
+
+    function endPosition() {
+      painting = false;
+      ctx.beginPath();
+    }
+
+    function draw(e) {
+      if (!painting) return;
+      const rect = canvas.getBoundingClientRect();
+
+      // Support both mouse and touch events
+      const x = e.clientX !== undefined ? e.clientX : e.touches[0].clientX;
+      const y = e.clientY !== undefined ? e.clientY : e.touches[0].clientY;
+
+      ctx.lineWidth = brushSize.value;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = colorPicker.value;
+
+      ctx.lineTo(x - rect.left, y - rect.top);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x - rect.left, y - rect.top);
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(sketchImage, 0, 0, canvas.width, canvas.height);
+    }
+
+    function submitCanvas() {
+      const dataURL = canvas.toDataURL("image/png");
+      document.getElementById('imageData').value = dataURL;
+      document.getElementById('submitForm').submit();
+    }
+
+    // Event listeners for mouse and touch
+    canvas.addEventListener('mousedown', startPosition);
+    canvas.addEventListener('mouseup', endPosition);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('touchstart', startPosition);
+    canvas.addEventListener('touchend', endPosition);
+    canvas.addEventListener('touchmove', draw);
+  </script>
+</body>
+</html>
